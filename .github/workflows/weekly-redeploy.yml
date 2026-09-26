@@ -1,0 +1,16 @@
+name: Weekly redeploy
+
+# Projects are fetched from GitHub at build time, so rebuild weekly to keep them fresh.
+on:
+  schedule:
+    - cron: '17 3 * * 1' # Mondays 03:17 UTC
+  workflow_dispatch:
+
+jobs:
+  redeploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Cloudflare Pages deploy hook
+        env:
+          DEPLOY_HOOK_URL: ${{ secrets.CLOUDFLARE_DEPLOY_HOOK_URL }}
+        run: curl --fail --silent --show-error -X POST "$DEPLOY_HOOK_URL"
