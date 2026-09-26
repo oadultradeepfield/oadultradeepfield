@@ -4,4 +4,4 @@
 export const SITE_TITLE = 'oadultradeepfield';
 export const SITE_TAGLINE = 'Phanuphat Srisukhawasu';
 export const SITE_DESCRIPTION =
-	"A blog where I share my mini pet projects and cool findings I've encountered along my learning and building journeys.";
+	"On this site, I share my mini pet projects and cool findings I've encountered along my learning and building journeys.";
