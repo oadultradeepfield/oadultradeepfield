@@ -4,6 +4,7 @@ title: "Solving 2-Body Problem with RK4 in JavaScript"
 tags: [ "Astronomy" ]
 description: "A simple implementation of the fourth-order Runge-Kutta method (RK4) to solve the two-body problem in JavaScript."
 pubDate: 2024-12-12
+coverImage: ./cover-art.png
 ---
 
 I recently made a [C++ program to simulate 3-body problems](https://github.com/oadultradeepfield/three-body-simulation),

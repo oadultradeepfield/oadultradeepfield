@@ -4,6 +4,7 @@ title: "OtterBot: A Telegram Bot for Daily Task Reminders"
 tags: [ "Python", "GitHub" ]
 description: "A Telegram bot that sends daily task reminders using Google Sheets and GitHub Actions."
 pubDate: 2025-08-18
+coverImage: ./cover-art.png
 ---
 
 Personally, my effective productivity system is when I wake up and I know what I need to do that day. During university,

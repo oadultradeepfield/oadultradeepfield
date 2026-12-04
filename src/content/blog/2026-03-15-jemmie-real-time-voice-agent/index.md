@@ -4,6 +4,7 @@ title: "Towards building an extensible real-time voice agent for invisible compu
 tags: [ "Python", "AI" ]
 description: "Exploring the architecture and design principles for building a real-time voice agent that enables truly invisible computing experiences."
 pubDate: 2026-03-15
+coverImage: ./cover-art.png
 ---
 
 ## The Problem with AI in Public

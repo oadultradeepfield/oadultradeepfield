@@ -4,6 +4,7 @@ title: "Interesting Problems from CS1231S Past Year Papers"
 tags: [ "Course Notes" ]
 description: "A collection of challenging problems from CS1231S past year papers, along with detailed solutions."
 pubDate: 2024-11-28
+coverImage: ./cover-art.png
 ---
 
 I think I’ve messed up a bit by not spending enough time studying for the finals. Usually, I go through all the past

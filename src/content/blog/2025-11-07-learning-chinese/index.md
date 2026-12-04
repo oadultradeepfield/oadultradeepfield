@@ -4,19 +4,9 @@ title: "Learning Chinese in My Last Teen Year"
 tags: [ "Student Life", "Chinese Language", "Personal Growth" ]
 description: "My experience taking a Chinese course at NUS and my motivations behind learning the language."
 pubDate: 2025-11-07
+coverImage: ./cover-art.png
 ---
 
-<figure>
-
-![Learning Chinese in My Last Teen Year](./cover.png)
-
-<figcaption>
-
-My notes from practicing for the final exam of my Chinese course at NUS.
-
-</figcaption>
-
-</figure>
 
 This post got to be the second post in the [Student Life](/tags/student-life) tag so far. Last time I shared about my experience finding off-campus housing as an international student in Singapore, and now I cannot be more excited to share about my journey taking a Chinese course at NUS. Seems like this tag is reserved for some interesting experiences I would love to share and represents some of my personal/unpopular decisions I made along the way in this chapter of life moving to Singapore.
 

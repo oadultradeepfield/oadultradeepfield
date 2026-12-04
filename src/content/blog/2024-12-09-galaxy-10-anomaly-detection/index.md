@@ -4,6 +4,7 @@ title: "Astronomical POV on Galaxy10 Anomaly Detection"
 tags: [ "Astronomy" ]
 description: "Exploring anomaly detection in galaxy morphology classification using machine learning."
 pubDate: 2024-12-09
+coverImage: ./cover-art.png
 ---
 
 In the past week, I revisited my previous projects to brainstorm ideas for upgrading them. The first project that came

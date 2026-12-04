@@ -5,6 +5,7 @@ authors: phanuphat
 tags: [ "C++", "OpenCV", "OpenMP", "Astronomy" ]
 description: "A C++ program that processes video footage of planets to auto-detect, crop, align, and stack images for better signal-to-noise ratio."
 pubDate: 2025-08-17
+coverImage: ./cover-art.png
 ---
 
 In this project, I built a C++ program that can process video footage of planets moving through a telescope and then

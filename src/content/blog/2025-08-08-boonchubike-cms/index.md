@@ -4,6 +4,7 @@ title: "Boonchubike CMS"
 tags: [ "TypeScript", "React" ]
 description: "Client management system for Boonchubike, a bicycle store in Thailand."
 pubDate: 2025-08-08
+coverImage: ./cover-art.png
 ---
 
 In this project, I created a client management system for Boonchubike, a bicycle store in Thailand. The problem was that
