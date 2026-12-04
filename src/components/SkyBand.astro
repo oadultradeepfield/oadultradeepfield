@@ -3,12 +3,18 @@ interface Props {
 	title: string;
 	description: string;
 	image: string;
+	position?: string;
 }
 
-const { title, description, image } = Astro.props;
+const { title, description, image, position = 'center center' } = Astro.props;
 ---
 
-<section class='band' data-sky style={`--sky: url('${image}')`} aria-labelledby='band-title'>
+<section
+	class='band'
+	data-sky
+	style={`--sky: url('${image}'); --sky-pos: ${position}`}
+	aria-labelledby='band-title'
+>
 	<div class='column'>
 		<h1 id='band-title'>{title}</h1>
 		<p>{description}</p>
@@ -18,17 +24,26 @@ const { title, description, image } = Astro.props;
 <style>
 	.band {
 		position: relative;
-		padding: 150px 0;
-		background: var(--sky) center top / cover no-repeat;
+		padding: 140px 0 clamp(180px, 24vh, 260px);
+		background: var(--sky) var(--sky-pos) / cover no-repeat;
 		image-rendering: pixelated;
 		color: #ffffff;
+	}
+
+	.band::before {
+		content: '';
+		position: absolute;
+		inset: 0 0 auto;
+		height: 60%;
+		background: linear-gradient(to bottom, rgba(10, 14, 24, 0.42), transparent);
+		pointer-events: none;
 	}
 
 	.band::after {
 		content: '';
 		position: absolute;
 		inset: auto 0 0;
-		height: 34%;
+		height: 30%;
 		background: linear-gradient(to bottom, transparent, var(--page));
 		pointer-events: none;
 	}
@@ -55,8 +70,7 @@ const { title, description, image } = Astro.props;
 
 	@media (max-width: 720px) {
 		.band {
-			padding: 120px 0;
-			background-position: 30% top;
+			padding: 120px 0 140px;
 		}
 	}
 </style>

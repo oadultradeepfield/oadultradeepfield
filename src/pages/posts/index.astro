@@ -16,7 +16,7 @@ const postsByYear = groupPostsByYear(posts);
 ---
 
 <BaseLayout title={title} description={description}>
-	<SkyBand title={title} description={description} image={PAGE_ART.posts} />
+	<SkyBand title={title} description={description} image={PAGE_ART.posts} position='center bottom' />
 
 	<main class='column page-main'>
 		{latest && <FeaturedPost post={latest} />}
