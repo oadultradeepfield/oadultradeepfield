@@ -1,5 +1,4 @@
 import { defineConfig, envField } from 'astro/config';
-import partytown from '@astrojs/partytown';
 import sitemap from '@astrojs/sitemap';
 import tailwind from '@astrojs/tailwind';
 import mermaid from 'astro-mermaid';
@@ -11,11 +10,10 @@ export default defineConfig({
 	site: 'https://phanuphats.com',
 	env: {
 		schema: {
-			GITHUB_PERSONAL_ACCESS_TOKEN: envField.string({ context: 'server', access: 'secret', optional: true }),
-			GTAG_MEASUREMENT_ID: envField.string({ context: 'server', access: 'public', optional: true })
+			GITHUB_PERSONAL_ACCESS_TOKEN: envField.string({ context: 'server', access: 'secret', optional: true })
 		}
 	},
-	integrations: [sitemap(), tailwind(), partytown(), mermaid()],
+	integrations: [sitemap(), tailwind(), mermaid()],
 	markdown: {
 		remarkPlugins: [remarkMath],
 		extendDefaultPlugins: true,

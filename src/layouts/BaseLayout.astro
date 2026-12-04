@@ -1,5 +1,4 @@
 ---
-import { GTAG_MEASUREMENT_ID } from 'astro:env/server';
 import BaseHead from '@src/components/layout/BaseHead.astro';
 import Footer from '@src/components/layout/Footer.astro';
 import Header from '@src/components/layout/Header.astro';
@@ -24,25 +23,5 @@ const { title, description, image } = Astro.props;
 			<slot />
 		</div>
 		<Footer />
-		{
-			GTAG_MEASUREMENT_ID && (
-				<>
-					<script
-						is:inline
-						type='text/partytown'
-						async
-						src={`https://www.googletagmanager.com/gtag/js?id=${GTAG_MEASUREMENT_ID}`}
-					/>
-					<script is:inline type='text/partytown' define:vars={{ GTAG_MEASUREMENT_ID }}>
-						window.dataLayer = window.dataLayer || [];
-						function gtag() {
-							dataLayer.push(arguments);
-						}
-						gtag('js', new Date());
-						gtag('config', GTAG_MEASUREMENT_ID);
-					</script>
-				</>
-			)
-		}
 	</body>
 </html>
