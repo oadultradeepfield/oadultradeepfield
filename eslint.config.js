@@ -1,8 +1,8 @@
 import tseslint from '@typescript-eslint/eslint-plugin';
 import tsparser from '@typescript-eslint/parser';
-import astroPlugin, * as js from 'eslint-plugin-astro';
 import astroParser from 'astro-eslint-parser';
 import prettier from 'eslint-config-prettier';
+import astroPlugin from 'eslint-plugin-astro';
 
 export default [
 	{
@@ -19,13 +19,12 @@ export default [
 			astro: astroPlugin
 		},
 		rules: {
-			...js.configs.recommended.rules,
 			...tseslint.configs.recommended.rules,
 			...astroPlugin.configs.recommended.rules,
 			...prettier.rules,
 			'no-unused-vars': 'off',
 			'@typescript-eslint/no-unused-vars': ['warn', { argsIgnorePattern: '^_' }],
-			'@typescript-eslint/no-explicit-any': 'off'
+			'@typescript-eslint/no-explicit-any': 'error'
 		}
 	},
 	{
@@ -35,12 +34,6 @@ export default [
 			parserOptions: {
 				parser: tsparser
 			}
-		}
-	},
-	{
-		files: ['**/*.ts', '**/*.tsx'],
-		rules: {
-			// custom TS rules can go here
 		}
 	}
 ];

@@ -1,0 +1,63 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import FormattedDate from '@src/components/FormattedDate.astro';
+import { getPostUrl, type BlogPost } from '@src/lib/posts';
+
+type Props = HTMLAttributes<'a'> & { post: BlogPost };
+
+const { post, ...attributes } = Astro.props;
+const visibleTags = (post.data.tags ?? []).slice(0, 2);
+---
+
+<a class='post' href={getPostUrl(post)} {...attributes}>
+	<FormattedDate date={post.data.pubDate} />
+	<h3>{post.data.title}</h3>
+	<span class='tags'>{visibleTags.map((tag) => <span>{tag}</span>)}</span>
+</a>
+
+<style>
+	.post {
+		display: grid;
+		grid-template-columns: 120px 1fr auto;
+		gap: 28px;
+		align-items: baseline;
+		padding: 18px 0;
+		border-bottom: 1px solid var(--line);
+	}
+
+	.post :global(time) {
+		font-size: 14px;
+		color: var(--muted);
+		font-variant-numeric: tabular-nums;
+	}
+
+	h3 {
+		font-size: 17px;
+		font-weight: 500;
+		line-height: 1.4;
+		text-wrap: pretty;
+		text-decoration: underline transparent;
+		text-underline-offset: 4px;
+		text-decoration-thickness: 1px;
+		transition: text-decoration-color 0.2s;
+	}
+
+	.post:hover h3 {
+		text-decoration-color: currentColor;
+	}
+
+	.tags {
+		display: flex;
+		gap: 10px;
+		font-size: 14px;
+		color: var(--tag);
+		white-space: nowrap;
+	}
+
+	@media (max-width: 720px) {
+		.post {
+			grid-template-columns: 1fr;
+			gap: 4px;
+		}
+	}
+</style>

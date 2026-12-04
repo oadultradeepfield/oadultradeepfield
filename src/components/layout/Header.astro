@@ -1,0 +1,208 @@
+---
+import { Image } from 'astro:assets';
+import { Moon, Sun } from '@lucide/astro';
+import Profile from '@src/assets/img/profile.jpg';
+import { GITHUB_URL, NAV_ITEMS, getActiveSection } from '@src/lib/site';
+
+const currentSection = getActiveSection(Astro.url.pathname);
+---
+
+<header id='site-header' class='site-header'>
+	<a class='avatar glass' href='/' aria-label='Home'>
+		<Image src={Profile} alt='' width={72} height={72} />
+	</a>
+	<nav class='pill glass' aria-label='Main'>
+		{
+			NAV_ITEMS.map((item) => (
+				<a href={item.href} aria-current={item.href === currentSection ? 'page' : undefined}>
+					{item.label}
+				</a>
+			))
+		}
+	</nav>
+	<div class='actions'>
+		<a class='icon glass github' href={GITHUB_URL} target='_blank' rel='noopener noreferrer' aria-label='GitHub'>
+			<svg viewBox='0 0 24 24' aria-hidden='true'>
+				<path
+					class='mark'
+					d='M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z'
+				></path>
+			</svg>
+		</a>
+		<button class='icon glass' id='themeToggle' type='button' aria-label='Toggle theme'>
+			<Sun class='sun' size={19} stroke-width={1.8} aria-hidden='true' />
+			<Moon class='moon' size={19} stroke-width={1.8} aria-hidden='true' />
+		</button>
+	</div>
+</header>
+
+<script>
+	import { initHeader } from '@src/scripts/header';
+
+	initHeader();
+</script>
+
+<style>
+	.site-header {
+		position: fixed;
+		inset: 18px 0 auto;
+		z-index: 50;
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		max-width: var(--column);
+		margin: 0 auto;
+		padding: 0 24px;
+		transition:
+			transform 0.35s ease,
+			opacity 0.35s ease;
+	}
+
+	.site-header::before {
+		content: '';
+		position: absolute;
+		z-index: -1;
+		top: -18px;
+		left: 50%;
+		width: 100vw;
+		height: 92px;
+		transform: translateX(-50%);
+		background: linear-gradient(var(--page) 50%, transparent);
+		opacity: 0;
+		transition: opacity 0.3s;
+		pointer-events: none;
+	}
+
+	.avatar {
+		width: 42px;
+		height: 42px;
+		padding: 3px;
+		border-radius: 50%;
+	}
+
+	.avatar img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		border-radius: 50%;
+	}
+
+	.pill {
+		display: flex;
+		gap: 2px;
+		padding: 4px;
+		border-radius: 999px;
+		font-size: 16px;
+		font-weight: 500;
+	}
+
+	.pill a {
+		padding: 5px 14px;
+		line-height: 1.5;
+		border-radius: 999px;
+		opacity: 0.82;
+		transition:
+			background 0.2s,
+			opacity 0.2s;
+	}
+
+	.pill a:hover {
+		opacity: 1;
+		background: rgba(255, 255, 255, 0.14);
+	}
+
+	.pill a[aria-current] {
+		opacity: 1;
+		background: rgba(255, 255, 255, 0.24);
+		box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
+	}
+
+	.actions {
+		display: flex;
+		gap: 8px;
+	}
+
+	.icon {
+		display: grid;
+		place-items: center;
+		width: 42px;
+		height: 42px;
+		padding: 0;
+		border-radius: 50%;
+		cursor: pointer;
+	}
+
+	.icon:hover {
+		--glass-fill: rgba(255, 255, 255, 0.26);
+	}
+
+	.icon svg {
+		width: 19px;
+		height: 19px;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 1.8;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+
+	.icon .mark {
+		fill: currentColor;
+		stroke: none;
+	}
+
+	.icon :global(.moon),
+	:global(.dark) .icon :global(.sun) {
+		display: none;
+	}
+
+	:global(.dark) .icon :global(.moon) {
+		display: block;
+	}
+
+	.solid::before {
+		opacity: 1;
+	}
+
+	.solid .glass {
+		--glass-fill: color-mix(in srgb, var(--card) 70%, transparent);
+		background: var(--glass-fill);
+		border-color: var(--line);
+		color: var(--ink);
+	}
+
+	.solid .pill a:hover {
+		background: color-mix(in srgb, var(--ink) 6%, transparent);
+	}
+
+	.solid .pill a[aria-current] {
+		background: color-mix(in srgb, var(--ink) 8%, transparent);
+		box-shadow: none;
+	}
+
+	.solid .icon:hover {
+		--glass-fill: color-mix(in srgb, var(--ink) 10%, var(--card));
+	}
+
+	:global(body.focus) .site-header {
+		transform: translateY(-150%);
+		opacity: 0;
+		pointer-events: none;
+	}
+
+	@media (max-width: 720px) {
+		.pill a {
+			padding: 5px 10px;
+		}
+
+		.avatar,
+		.icon {
+			width: 40px;
+			height: 40px;
+		}
+
+		.github {
+			display: none;
+		}
+	}
+</style>

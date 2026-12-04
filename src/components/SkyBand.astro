@@ -1,0 +1,62 @@
+---
+interface Props {
+	title: string;
+	description: string;
+	image: string;
+}
+
+const { title, description, image } = Astro.props;
+---
+
+<section class='band' data-sky style={`--sky: url('${image}')`} aria-labelledby='band-title'>
+	<div class='column'>
+		<h1 id='band-title'>{title}</h1>
+		<p>{description}</p>
+	</div>
+</section>
+
+<style>
+	.band {
+		position: relative;
+		padding: 150px 0;
+		background: var(--sky) center top / cover no-repeat;
+		image-rendering: pixelated;
+		color: #ffffff;
+	}
+
+	.band::after {
+		content: '';
+		position: absolute;
+		inset: auto 0 0;
+		height: 34%;
+		background: linear-gradient(to bottom, transparent, var(--page));
+		pointer-events: none;
+	}
+
+	.column {
+		position: relative;
+		z-index: 1;
+	}
+
+	h1 {
+		font:
+			400 clamp(52px, 6vw, 80px) / 1.02 'Instrument Serif',
+			serif;
+	}
+
+	p {
+		margin-top: 14px;
+		font-size: 19px;
+		font-weight: 500;
+		line-height: 1.55;
+		color: rgba(255, 255, 255, 0.92);
+		text-wrap: balance;
+	}
+
+	@media (max-width: 720px) {
+		.band {
+			padding: 120px 0;
+			background-position: 30% top;
+		}
+	}
+</style>

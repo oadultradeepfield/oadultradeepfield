@@ -1,55 +1,155 @@
 ---
-import { Image } from 'astro:assets';
-import type { Project } from '../pages/projects/projects';
-import { kFormatter } from '../utils';
-import GithubWhite from '@src/assets/img/github-mark-white.svg';
-import GithubBlack from '@src/assets/img/github-mark.svg';
+import { ArrowUpRight } from '@lucide/astro';
+import { formatStarCount, type Project } from '@src/lib/projects';
 
-const { projects } = Astro.props;
+interface Props {
+	projects: readonly Project[];
+	layout: 'compact' | 'detailed';
+}
+
+const { projects, layout } = Astro.props;
+const starLabel = (count: number) => `${count} ${count === 1 ? 'star' : 'stars'}`;
 ---
 
-<div class='grid grid-cols-12 gap-5'>
+<div class:list={['projects', layout]}>
 	{
-		projects.map((project: Project) => (
-			<div class='group col-span-12 sm:col-span-6 lg:col-span-4 glass rounded-xl transition-colors duration-200 py-6 px-6 flex flex-col gap-4 hover:bg-earth-50/30 dark:hover:bg-earth-900/20'>
-				<div class='flex justify-between items-start gap-4'>
-					<h3 class='font-bold text-lg text-earth-900 dark:text-earth-100 leading-snug font-display group-hover:text-earth-700 dark:group-hover:text-earth-200 transition-colors'>
-						<a
-							class='hover:underline decoration-2 underline-offset-4 decoration-earth-300 dark:decoration-earth-600'
-							href={project.html_url}
-							target='_blank'>
-							{project.name}
-						</a>
+		projects.map((project) => {
+			const topics = layout === 'detailed' ? project.topics : [];
+			return (
+				<a class='project' href={project.htmlUrl} target='_blank' rel='noopener noreferrer'>
+					<h3>
+						{project.name}
+						<ArrowUpRight size={16} stroke-width={2} aria-hidden='true' />
 					</h3>
-					{project.stargazers_count !== undefined && (
-						<a
-							href={project.html_url}
-							target='_blank'
-							class='shrink-0 flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs text-earth-600 dark:text-earth-300 bg-earth-100/80 dark:bg-earth-800/60 hover:bg-earth-200 dark:hover:bg-earth-700 transition-colors font-display'>
-							<Image src={GithubBlack} height={14} class='dark:hidden' alt='GitHub' />
-							<Image src={GithubWhite} height={14} class='hidden dark:block' alt='GitHub' />
-							<span class='font-semibold'>{kFormatter(project.stargazers_count)}</span>
-						</a>
+					<p>{project.description}</p>
+					<span class='stars' aria-label={starLabel(project.stargazersCount)}>
+						★ {formatStarCount(project.stargazersCount)}
+					</span>
+					{topics.length > 0 && (
+						<span class='topics'>
+							{topics.map((topic) => (
+								<span>{topic}</span>
+							))}
+						</span>
 					)}
-				</div>
-				<p class='text-sm text-earth-600 dark:text-earth-300 line-clamp-2 leading-relaxed flex-grow'>
-					{project.description}
-				</p>
-				{(project.topics || []).length > 0 && (
-					<div class='flex flex-wrap gap-1.5 mt-auto pt-2'>
-						{(project.topics || []).slice(0, 4).map((tag: string) => (
-							<span class='inline-block px-2.5 py-1 rounded-md text-xs font-medium text-earth-500 dark:text-earth-400 bg-earth-100/60 dark:bg-earth-800/40 hover:bg-earth-200/70 dark:hover:bg-earth-700/60 transition-colors'>
-								{tag}
-							</span>
-						))}
-						{(project.topics || []).length > 4 && (
-							<span class='inline-block px-2.5 py-1 rounded-md text-xs font-medium text-earth-400 dark:text-earth-500 bg-earth-50/60 dark:bg-earth-900/40'>
-								+{(project.topics || []).length - 4}
-							</span>
-						)}
-					</div>
-				)}
-			</div>
-		))
+				</a>
+			);
+		})
 	}
 </div>
+
+<style>
+	.project {
+		display: grid;
+		gap: 6px 28px;
+		align-items: baseline;
+		border-bottom: 1px solid var(--line);
+	}
+
+	h3 {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		font-family: 'Space Grotesk', sans-serif;
+		font-weight: 600;
+		line-height: 1.3;
+	}
+
+	h3 :global(svg) {
+		color: var(--muted);
+		opacity: 0;
+		transform: translate(-4px, 4px);
+		transition:
+			opacity 0.2s,
+			transform 0.2s;
+	}
+
+	.project:hover h3 :global(svg) {
+		opacity: 1;
+		transform: none;
+	}
+
+	p {
+		color: var(--muted);
+	}
+
+	.stars {
+		font-size: 14px;
+		color: var(--tag);
+		white-space: nowrap;
+		font-variant-numeric: tabular-nums;
+	}
+
+	.compact .project {
+		grid-template-columns: 220px 1fr auto;
+		padding: 18px 0;
+	}
+
+	.compact h3 {
+		font-size: 16px;
+		text-decoration: underline transparent;
+		text-underline-offset: 4px;
+		text-decoration-thickness: 1px;
+		transition: text-decoration-color 0.2s;
+	}
+
+	.compact h3 :global(svg) {
+		display: none;
+	}
+
+	.compact .project:hover h3 {
+		text-decoration-color: currentColor;
+	}
+
+	.compact p {
+		font-size: 15px;
+	}
+
+	.detailed .project {
+		grid-template-columns: 1fr auto;
+		gap: 6px 24px;
+		padding: 24px 0;
+	}
+
+	.detailed .project:first-child {
+		border-top: 1px solid var(--line);
+	}
+
+	.detailed h3 {
+		font-size: 20px;
+	}
+
+	.detailed p {
+		grid-column: 1;
+		max-width: 62ch;
+		font-size: 16px;
+	}
+
+	.detailed .stars {
+		grid-row: 1;
+		grid-column: 2;
+	}
+
+	.topics {
+		grid-column: 1;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 6px;
+		margin-top: 6px;
+	}
+
+	.topics span {
+		padding: 1px 10px;
+		border: 1px solid var(--line);
+		border-radius: 999px;
+		font-size: 14px;
+		color: var(--tag);
+	}
+
+	@media (max-width: 720px) {
+		.compact .project {
+			grid-template-columns: 1fr;
+			gap: 2px;
+		}
+	}
+</style>

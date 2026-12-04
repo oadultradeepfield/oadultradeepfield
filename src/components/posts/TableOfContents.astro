@@ -1,0 +1,76 @@
+---
+import type { MarkdownHeading } from 'astro';
+
+interface Props {
+	headings: MarkdownHeading[];
+}
+
+const outline = Astro.props.headings.filter((heading) => heading.depth === 2 || heading.depth === 3);
+---
+
+{
+	outline.length > 0 && (
+		<nav class='toc' aria-label='On this page'>
+			<p>On This Page</p>
+			{outline.map((heading) => (
+				<a class:list={{ nested: heading.depth === 3 }} href={`#${heading.slug}`} data-toc-link>
+					{heading.text}
+				</a>
+			))}
+		</nav>
+	)
+}
+
+<script>
+	const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-toc-link]')];
+	const targets = links.flatMap((link) => {
+		const target = document.getElementById(decodeURIComponent(link.hash.slice(1)));
+		return target ? [{ link, target }] : [];
+	});
+
+	const markCurrentSection = () => {
+		const passed = targets.filter(({ target }) => target.getBoundingClientRect().top < 160);
+		const current = passed.at(-1) ?? targets[0];
+		targets.forEach(({ link }) => link.classList.toggle('active', link === current?.link));
+	};
+
+	if (targets.length > 0) {
+		addEventListener('scroll', markCurrentSection, { passive: true });
+		markCurrentSection();
+	}
+</script>
+
+<style>
+	.toc {
+		padding: 20px 0;
+		border-bottom: 1px solid var(--line);
+	}
+
+	p {
+		margin-bottom: 8px;
+		color: var(--muted);
+	}
+
+	a {
+		display: block;
+		padding: 5px 0 5px 12px;
+		border-left: 2px solid var(--line);
+		color: var(--muted);
+		transition:
+			color 0.2s,
+			border-color 0.2s;
+	}
+
+	a.nested {
+		padding-left: 24px;
+	}
+
+	a:hover,
+	a.active {
+		color: var(--ink);
+	}
+
+	a.active {
+		border-left-color: var(--accent);
+	}
+</style>

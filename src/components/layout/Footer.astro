@@ -1,0 +1,16 @@
+---
+import { SITE_AUTHOR } from '@src/lib/site';
+
+const currentYear = new Date().getFullYear();
+---
+
+<footer>© {currentYear} {SITE_AUTHOR}</footer>
+
+<style>
+	footer {
+		padding: 0 24px 48px;
+		text-align: center;
+		font-size: 14px;
+		color: var(--muted);
+	}
+</style>

@@ -1,13 +1,13 @@
 ---
-import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
-import BaseLayout from '../layouts/BaseLayout.astro';
+import BaseLayout from '@src/layouts/BaseLayout.astro';
+import { SITE_DESCRIPTION, SITE_TITLE } from '@src/lib/site';
 ---
 
-<BaseLayout title={'404 Page Not Found - ' + SITE_TITLE} description={SITE_DESCRIPTION + ' 404 Page Not Found'}>
-	<div class='container text-center'>
+<BaseLayout title={`404 Page Not Found - ${SITE_TITLE}`} description={`${SITE_DESCRIPTION} 404 Page Not Found`}>
+	<div class='column pb-24 pt-40 text-center'>
 		<div class='p-4'>
-			<h1 class='text-4xl md:text-5xl font-semibold my-4 font-serif text-earth-900 dark:text-earth-100'>Page Not Found</h1>
-			<p class='text-base md:text-lg text-earth-700 dark:text-earth-300 leading-relaxed max-w-2xl mx-auto'>
+			<h1 class='text-4xl md:text-5xl font-semibold my-4 font-serif text-[var(--ink)]'>Page Not Found</h1>
+			<p class='text-base md:text-lg text-[var(--muted)] leading-relaxed max-w-2xl mx-auto'>
 				The page you're looking for is either moved or no longer exists. <br />
 				Please contact the site owner that linked you to the original URL and let them know their link is broken.
 			</p>

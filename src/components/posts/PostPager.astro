@@ -1,0 +1,69 @@
+---
+import { getPostUrl, type BlogPost } from '@src/lib/posts';
+
+interface Props {
+	older: BlogPost | undefined;
+	newer: BlogPost | undefined;
+}
+
+const { older, newer } = Astro.props;
+---
+
+<nav class='pager' aria-label='More posts'>
+	{
+		older && (
+			<a href={getPostUrl(older)}>
+				<span>← Previous</span>
+				<strong>{older.data.title}</strong>
+			</a>
+		)
+	}
+	{
+		newer && (
+			<a class='next' href={getPostUrl(newer)}>
+				<span>Next →</span>
+				<strong>{newer.data.title}</strong>
+			</a>
+		)
+	}
+</nav>
+
+<style>
+	.pager {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 16px;
+		max-width: 66ch;
+		margin-top: 64px;
+		padding-top: 24px;
+		border-top: 1px solid var(--line);
+	}
+
+	.pager span {
+		font-size: 14px;
+		color: var(--muted);
+	}
+
+	.pager strong {
+		display: block;
+		margin-top: 4px;
+		font-size: 17px;
+		font-weight: 500;
+		line-height: 1.4;
+	}
+
+	.pager a:hover strong {
+		text-decoration: underline;
+		text-underline-offset: 4px;
+		text-decoration-thickness: 1px;
+	}
+
+	.pager .next {
+		grid-column: 2;
+		text-align: right;
+	}
+
+	:global(body.focus) .pager {
+		margin-inline: auto;
+	}
+</style>

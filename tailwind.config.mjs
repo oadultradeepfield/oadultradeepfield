@@ -16,36 +16,21 @@ export default {
 			typography: {
 				DEFAULT: {
 					css: {
-						maxWidth: '100%' // required value
+						maxWidth: '100%'
 					}
 				}
 			},
 			fontFamily: {
-				'sans': ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-				'mono': ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
-				'serif': ['Instrument Serif', 'ui-serif', 'Georgia', 'serif'],
-				'display': ['Space Grotesk', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+				sans: ['Hanken Grotesk', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+				mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
+				serif: ['Instrument Serif', 'ui-serif', 'Georgia', 'serif'],
+				display: ['Space Grotesk', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+				reading: ['"Source Serif 4"', 'ui-serif', 'Georgia', 'serif']
 			},
 			fontSize: {
 				'5xl': ['3rem', { lineHeight: '1.2' }],
-				'6xl': ['3.75rem', { lineHeight: '1.1' }],
-			},
-			colors: {
-				// Neutral gray scale
-				'earth': {
-					50: '#fafafa',
-					100: '#f5f5f5',
-					200: '#e8e8e8',
-					300: '#d4d4d4',
-					400: '#a3a3a3',
-					500: '#737373',
-					600: '#525252',
-					700: '#404040',
-					800: '#262626',
-					900: '#171717',
-					950: '#0a0a0a',
-				},
-			},
+				'6xl': ['3.75rem', { lineHeight: '1.1' }]
+			}
 		}
 	},
 	plugins: [typography]

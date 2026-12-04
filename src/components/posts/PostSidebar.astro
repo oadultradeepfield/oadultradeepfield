@@ -1,0 +1,134 @@
+---
+import type { MarkdownHeading } from 'astro';
+import { Eye } from '@lucide/astro';
+import FormattedDate from '@src/components/FormattedDate.astro';
+import TableOfContents from './TableOfContents.astro';
+
+interface Props {
+	pubDate: Date;
+	updatedDate?: Date;
+	readingMinutes: number;
+	tags: readonly string[];
+	headings: MarkdownHeading[];
+}
+
+const { pubDate, updatedDate, readingMinutes, tags, headings } = Astro.props;
+---
+
+<aside aria-label='About this post'>
+	<dl>
+		<div>
+			<dt>{updatedDate ? 'Updated' : 'Published'}</dt>
+			<dd><FormattedDate date={updatedDate ?? pubDate} /></dd>
+		</div>
+		<div>
+			<dt>Reading time</dt>
+			<dd>{readingMinutes} min</dd>
+		</div>
+		{
+			tags.length > 0 && (
+				<div>
+					<dt>Tags</dt>
+					<dd class='tags'>
+						{tags.map((tag) => (
+							<a href={`/posts/?tag=${encodeURIComponent(tag)}`}>{tag}</a>
+						))}
+					</dd>
+				</div>
+			)
+		}
+	</dl>
+	<TableOfContents headings={headings} />
+	<button class='focus-button' id='focus-enter' type='button' aria-pressed='false'>
+		<Eye size={16} stroke-width={1.8} aria-hidden='true' />
+		Focus mode
+	</button>
+</aside>
+
+<button class='focus-button focus-exit' id='focus-exit' type='button'>Exit focus <kbd>Esc</kbd></button>
+
+<style>
+	aside {
+		position: sticky;
+		top: 100px;
+		align-self: start;
+		font-size: 14px;
+		transition: opacity 0.3s ease;
+	}
+
+	dl {
+		display: grid;
+		gap: 14px;
+		padding-bottom: 20px;
+		border-bottom: 1px solid var(--line);
+	}
+
+	dt {
+		color: var(--muted);
+	}
+
+	dd {
+		margin-top: 2px;
+	}
+
+	.tags {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 4px 10px;
+	}
+
+	.tags a:hover {
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+
+	.focus-button {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		margin-top: 20px;
+		padding: 7px 14px;
+		border: 1px solid var(--line);
+		border-radius: 999px;
+		background: var(--card);
+		color: var(--ink);
+		font-size: 14px;
+		font-weight: 500;
+		cursor: pointer;
+	}
+
+	.focus-button:hover {
+		border-color: var(--muted);
+	}
+
+	.focus-exit {
+		position: fixed;
+		right: 24px;
+		bottom: 24px;
+		z-index: 60;
+		display: none;
+	}
+
+	:global(body.focus) aside {
+		opacity: 0;
+		visibility: hidden;
+		overflow: hidden;
+		pointer-events: none;
+	}
+
+	:global(body.focus) .focus-exit {
+		display: inline-flex;
+	}
+
+	@media (max-width: 860px) {
+		aside {
+			position: static;
+			order: -1;
+		}
+
+		aside :global(.toc),
+		.focus-button {
+			display: none;
+		}
+	}
+</style>
