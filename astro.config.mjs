@@ -12,11 +12,7 @@ export default defineConfig({
 	env: {
 		schema: {
 			GITHUB_PERSONAL_ACCESS_TOKEN: envField.string({ context: 'server', access: 'secret', optional: true }),
-			GTAG_MEASUREMENT_ID: envField.string({ context: 'server', access: 'public', optional: true }),
-			GISCUS_REPO: envField.string({ context: 'server', access: 'public', optional: true }),
-			GISCUS_REPO_ID: envField.string({ context: 'server', access: 'public', optional: true }),
-			GISCUS_CATEGORY: envField.string({ context: 'server', access: 'public', optional: true }),
-			GISCUS_CATEGORY_ID: envField.string({ context: 'server', access: 'public', optional: true })
+			GTAG_MEASUREMENT_ID: envField.string({ context: 'server', access: 'public', optional: true })
 		}
 	},
 	integrations: [sitemap(), tailwind(), partytown(), mermaid()],

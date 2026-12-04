@@ -1,6 +1,5 @@
 ---
 import { render } from 'astro:content';
-import GiscusComments from '@src/components/posts/GiscusComments.astro';
 import PostPager from '@src/components/posts/PostPager.astro';
 import PostSidebar from '@src/components/posts/PostSidebar.astro';
 import Prose from '@src/components/posts/Prose.astro';
@@ -49,7 +48,6 @@ const readingMinutes = getReadingMinutes(post.body);
 			</article>
 
 			<PostPager older={older} newer={newer} />
-			<GiscusComments />
 		</main>
 
 		<PostSidebar
